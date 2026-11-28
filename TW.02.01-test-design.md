@@ -28,7 +28,7 @@ ParkingFeeCalculator.calculateFeeCents(totalMinutes)
     return blocks * 2000 + remainderFee
 ```
 
-The free allowance applies once. In the frozen implementation the first cap is reached at 30 + 2000/5 = 430 total minutes. The next block first adds money at 30 + 1440 + 1 = 1471 minutes. See the open Q1 interpretation below.
+The free allowance applies once. Q1 confirmed by Pair 1 (Marcos, PR #14, 28/11/2026): the 24-hour blocks start after the 30 free minutes. The first cap is reached at 430 total minutes. The next block first adds money at 1471 total minutes.
 
 ## 2. Test units
 
@@ -108,7 +108,7 @@ T.04 slides 39 and 43 require every selected value of every factor at least once
 
 ## 7. Pairwise
 
-T.04 *Testing Management* (English v1.15), slide **39**, defines pair coverage; slide **44**, section T.04.05, describes **AETG (Automatic Efficient Test Generator)** and randomized ordering of the remaining parameters. We used this AETG-style greedy construction: start with all cross-factor value pairs uncovered. For each new row, build 50 candidate rows using shuffled parameter orders (seed 157). Choose the first value by uncovered-pair incidence, then the values that cover the most uncovered pairs with values already chosen; break ties randomly. Keep the candidate covering the most new pairs, mark these visited and repeat. The candidate count and seed are reproducibility choices for this design.
+T.04 Testing Management (English v1.15), slide **39**, defines pair coverage; slide **44**, section T.04.05, describes **AETG (Automatic Efficient Test Generator)** and randomized ordering of the remaining parameters. We used this AETG-style greedy construction: start with all cross-factor value pairs uncovered. For each new row, build 50 candidate rows using shuffled parameter orders (seed 157). Choose the first value by uncovered-pair incidence, then the values that cover the most uncovered pairs with values already chosen; break ties randomly. Keep the candidate covering the most new pairs, mark these visited and repeat. The candidate count and seed are reproducibility choices for this design.
 
 | Primary method | AETG suite (TC numbers) | Each use ≤ AETG ≤ maximum | PICT rows | Distinct value pairs covered by each generator |
 |---|---|---:|---:|---:|
@@ -168,11 +168,10 @@ The final catalogue is the union of the suites. Membership counts overlap. The l
 | MC/DC | 9 | 0 |
 | **Union** | **52 distinct** | **52** |
 
-The expected observations for all 52 catalogue rows were checked against the frozen Java source at 29042af on JDK 21, including exception messages, returned fees and console transcripts. This is design coverage. Pair 3 measures the required **80% bundle line coverage** during Step 3 (D-004, D-008). The finite suite samples dates, durations and input histories; it does not exhaust three-way interactions, every timestamp, or all library parser failures. Private utility constructors have no public use path.
+The expected observations for all 52 catalogue rows were checked against the frozen Java source at 29042af on JDK 21, including exception messages, returned fees and console transcripts. Q1 confirmed by Pair 1 (Marcos, PR #14, 28/11/2026): the 24-hour blocks start after the 30 free minutes. Negative totalMinutes is outside the calculator contract. This is design coverage. Pair 3 measures the required **80% bundle line coverage** during Step 3 (D-004, D-008). The finite suite samples dates, durations and input histories; it does not exhaust three-way interactions, every timestamp, or all library parser failures. Private utility constructors have no public use path.
 
 ## Not defined / questions for Pair 1
 
-- **Q1 block origin, awaiting Pair 1.** At 24 h + 1 min the frozen implementation returns 2000 cents (€20.00): it subtracts the free 30 minutes before forming 1440-minute blocks. Counting blocks from entry would give 2005 cents (€20.05). Cases sensitive to this interpretation, and nearby reference cases, carry the label **behaviour of develop**. Pair 2 will revisit those expectations if Pair 1 clarifies Q1.
 - **Negative totalMinutes.** The public calculator documents nonnegative input. A negative argument is outside that contract. Pair 3 has no required expected result for it. The negative-cent formatting case has a separate, explicit exception contract.
 
 ## Test cases
@@ -197,15 +196,15 @@ In an exception cell, the text before the first colon is the exception type and 
 | TC-04 | Stay constructor | E, E − 1 ns | IllegalArgumentException: Exit date/time must be strictly after entry date/time. | Construction fails | Each use; Pairwise; Limit Val.; Decision |
 | TC-05 | Stay constructor | E, E | IllegalArgumentException: Exit date/time must be strictly after entry date/time. | Construction fails | Pairwise; Limit Val.; Decision |
 | TC-06 | Stay constructor | E, E + 1 ns | Object created; fee 0 cents (€0.00) | Both getters equal their supplied timestamps | Each use; Pairwise; Limit Val.; Decision; MC/DC |
-| TC-07 | Stay fee | 2026-11-10T23:55; exit = entry + 1470 min + 1 s | 2,005 cents (€20.05) · behaviour of develop | Timestamps retained | Each use; Pairwise; Limit Val.; Conjeture |
+| TC-07 | Stay fee | 2026-11-10T23:55; exit = entry + 1470 min + 1 s | 2,005 cents (€20.05) | Timestamps retained | Each use; Pairwise; Limit Val.; Conjeture |
 | TC-08 | Stay fee | 2026-04-30T23:55; exit = entry + 30 min + 1 s | 5 cents (€0.05) | Timestamps retained | Pairwise; Limit Val.; Conjeture; Decision |
 | TC-09 | Stay fee | 2028-02-28T23:55; exit = entry + 430 min + 1 s | 2,000 cents (€20.00) | Timestamps retained | Pairwise; Limit Val.; Conjeture |
 | TC-10 | Stay fee | 2026-11-10T23:55; exit = entry + 430 min | 2,000 cents (€20.00) | Timestamps retained | Pairwise; Limit Val.; Conjeture |
-| TC-11 | Stay fee | 2026-04-30T23:55; exit = entry + 1470 min | 2,000 cents (€20.00) · behaviour of develop | Timestamps retained | Pairwise; Limit Val.; Conjeture |
+| TC-11 | Stay fee | 2026-04-30T23:55; exit = entry + 1470 min | 2,000 cents (€20.00) | Timestamps retained | Pairwise; Limit Val.; Conjeture |
 | TC-12 | Stay fee | 2028-02-28T23:55; exit = entry + 30 min | 0 cents (€0.00) | Timestamps retained | Each use; Pairwise; Limit Val.; Conjeture |
 | TC-13 | Stay fee | 2026-11-10T23:55; exit = entry + 30 min + 1 ns | 5 cents (€0.05) | Timestamps retained | Pairwise; Limit Val.; Conjeture; Decision |
 | TC-14 | Stay fee | 2026-04-30T23:55; exit = entry + 430 min + 1 ns | 2,000 cents (€20.00) | Timestamps retained | Each use; Pairwise; Limit Val.; Conjeture |
-| TC-15 | Stay fee | 2028-02-28T23:55; exit = entry + 1470 min + 1 ns | 2,005 cents (€20.05) · behaviour of develop | Timestamps retained | Pairwise; Limit Val.; Conjeture |
+| TC-15 | Stay fee | 2028-02-28T23:55; exit = entry + 1470 min + 1 ns | 2,005 cents (€20.05) | Timestamps retained | Pairwise; Limit Val.; Conjeture |
 | TC-16 | Minutes fee | 0 | 0 cents (€0.00) | Returns a long | Each use; Limit Val. |
 | TC-17 | Minutes fee | 1 | 0 cents (€0.00) | Returns a long | Each use; Limit Val. |
 | TC-18 | Minutes fee | 29 | 0 cents (€0.00) | Returns a long | Each use; Limit Val. |
@@ -214,14 +213,14 @@ In an exception cell, the text before the first colon is the exception type and 
 | TC-21 | Minutes fee | 429 | 1,995 cents (€19.95) | Returns a long | Each use; Limit Val. |
 | TC-22 | Minutes fee | 430 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val.; Decision |
 | TC-23 | Minutes fee | 431 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val.; Decision |
-| TC-24 | Minutes fee | 1439 | 2,000 cents (€20.00) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-25 | Minutes fee | 1440 | 2,000 cents (€20.00) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-26 | Minutes fee | 1441 | 2,000 cents (€20.00) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-27 | Minutes fee | 1469 | 2,000 cents (€20.00) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-28 | Minutes fee | 1470 | 2,000 cents (€20.00) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-29 | Minutes fee | 1471 | 2,005 cents (€20.05) · behaviour of develop | Returns a long | Each use; Limit Val. |
-| TC-30 | Minutes fee | 4350 | 6,000 cents (€60.00) · behaviour of develop | Returns a long | Each use; Equivalence |
-| TC-31 | Minutes fee | 2880000030 | 4,000,000,000 cents (€40,000,000.00) · behaviour of develop | Returns a long | Each use; Conjeture |
+| TC-24 | Minutes fee | 1439 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val. |
+| TC-25 | Minutes fee | 1440 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val. |
+| TC-26 | Minutes fee | 1441 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val. |
+| TC-27 | Minutes fee | 1469 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val. |
+| TC-28 | Minutes fee | 1470 | 2,000 cents (€20.00) | Returns a long | Each use; Limit Val. |
+| TC-29 | Minutes fee | 1471 | 2,005 cents (€20.05) | Returns a long | Each use; Limit Val. |
+| TC-30 | Minutes fee | 4350 | 6,000 cents (€60.00) | Returns a long | Each use; Equivalence |
+| TC-31 | Minutes fee | 2880000030 | 4,000,000,000 cents (€40,000,000.00) | Returns a long | Each use; Conjeture |
 | TC-32 | Console constructor | Present, Present | Object created | Ready to read from injected stream | Each use; Pairwise; Decision; MC/DC; Equivalence |
 | TC-33 | Console constructor | Null, Null | IllegalArgumentException: Input and output streams cannot be null. | Construction fails | Each use; Pairwise; Conjeture; Equivalence |
 | TC-34 | Console constructor | Present, Null | IllegalArgumentException: Input and output streams cannot be null. | Construction fails | Pairwise; Conjeture; MC/DC; Equivalence |
