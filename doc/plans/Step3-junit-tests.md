@@ -24,7 +24,7 @@ None.
 Tick each step with the hash of its commit (green `mvn -B verify`).
 - [x] 1. Domain tests. `86f6807`
 - [x] 2. Console and Main tests. `e9e1400`
-- [ ] 3. `haltOnFailure` to `true`.
+- [x] 3. `haltOnFailure` to `true`. `509b33e`
 - [ ] 4. Wiki page *Test reports*.
 
 ## Verification
