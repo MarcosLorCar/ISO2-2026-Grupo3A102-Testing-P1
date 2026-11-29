@@ -1,5 +1,11 @@
 # TW.02.01 – Test design of Problem 1 (Parking) – Step 2 – Pair 2 (Adam Gouram El Bouhali, Javier Villanueva Crespo)
 
+| Step | Pair |
+|---|---|
+| 1. Program | Pair 1 (Marcos Loro Carrasco, Ignacio Romero Torres) |
+| 2. Test design | Pair 2 (Adam Gouram El Bouhali, Javier Villanueva Crespo) |
+| 3. JUnit tests | Pair 3 (Denis-Alexandru Ionescu Telibasa, Rodrigo Muñoz Martín, David Calzado Olmo) |
+
 **Baseline.** ET.02.02; [frozen source and README Q1–Q5](https://github.com/MarcosLorCar/ISO2-2026-Grupo3A102-Testing-P1/tree/29042af); [P1 issue 12](https://github.com/MarcosLorCar/ISO2-2026-Grupo3A102-Testing-P1/issues/12); [group issue 157](https://github.com/igrt08-uclm/2026-ISO2-3A1.02/issues/157). Amounts in the domain are whole euro cents. Each TC identifies one test method for Pair 3.
 
 ## 1. Pseudocode
