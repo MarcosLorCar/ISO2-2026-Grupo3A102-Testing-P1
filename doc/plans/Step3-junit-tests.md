@@ -25,15 +25,15 @@ Tick each step with the hash of its commit (green `mvn -B verify`).
 - [x] 1. Domain tests. `86f6807`
 - [x] 2. Console and Main tests. `e9e1400`
 - [x] 3. `haltOnFailure` to `true`. `509b33e`
-- [ ] 4. Wiki page *Test reports*.
+- [x] 4. Wiki page *Test reports*. Wiki `349da8f`
 
 ## Verification
-- [ ] Every point of the issue is checked.
-- [ ] 52 test methods, one per case of the PDF.
-- [ ] `mvn -B verify` is green.
+- [x] Every point of the issue is checked.
+- [x] 52 test methods, one per case of the PDF.
+- [x] `mvn -B verify` is green.
 
 ## Status
 - **In progress:** nothing
-- **Next step:** step 1, domain tests
+- **Next step:** review and approval of the pull request to `develop`; after the merge, the final pull request `develop` → `main`
 - **Open questions:** none
 - **Last update:** 29/11/2026, David
