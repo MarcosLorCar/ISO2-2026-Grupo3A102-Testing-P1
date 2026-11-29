@@ -1,0 +1,39 @@
+# Plan – Step 3 – JUnit tests (#13)
+
+| | |
+|---|---|
+| **Issue** | #13 · branch `hotfix/junit-tests` |
+| **Step** | Step 3 – JUnit tests (Pair 3) · issue #158 of the main repository |
+| **Specification** | `ISO2-2026-Grupo3A102-Testing-P1.pdf` (Pair 2), statement ET.02.02 and table Q of the [README](../../README.md) |
+| **Decisions** | D-001, D-004, D-005, D-008 |
+| **Plan approved by** | David, 29/11/2026 |
+
+## Questions and answers
+None.
+
+## Files
+| File | Action | What |
+|---|---|---|
+| `src/test/java/es/uclm/iso2/parking/domain/ParkingStayTest.java` | create | TC-01 to TC-15, TC-51, TC-52 |
+| `src/test/java/es/uclm/iso2/parking/domain/ParkingFeeCalculatorTest.java` | create | TC-16 to TC-31 |
+| `src/test/java/es/uclm/iso2/parking/ui/ParkingConsoleTest.java` | create | TC-32 to TC-49 |
+| `src/test/java/es/uclm/iso2/parking/ui/MainTest.java` | create | TC-50 |
+| `pom.xml` | change | JaCoCo `haltOnFailure` to `true` |
+
+## Steps
+Tick each step with the hash of its commit (green `mvn -B verify`).
+- [ ] 1. Domain tests.
+- [ ] 2. Console and Main tests.
+- [ ] 3. `haltOnFailure` to `true`.
+- [ ] 4. Wiki page *Test reports*.
+
+## Verification
+- [ ] Every point of the issue is checked.
+- [ ] 52 test methods, one per case of the PDF.
+- [ ] `mvn -B verify` is green.
+
+## Status
+- **In progress:** nothing
+- **Next step:** step 1, domain tests
+- **Open questions:** none
+- **Last update:** 29/11/2026, David
